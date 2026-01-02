@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة الوصول الآمن | SYSTEM ACCESS</title>
+    <style>
+        :root { --primary: #00ff41; --bg: #050505; }
+        body { 
+            margin: 0; background: var(--bg); color: var(--primary); 
+            font-family: 'Courier New', monospace; overflow-x: hidden;
+        }
+
+        /* تأثير المطر الرقمي */
+        #bg-canvas { position: fixed; top: 0; left: 0; z-index: -1; }
+
+        .container {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+        }
+
+        /* صندوق تسجيل الدخول الهكري */
+        .login-box {
+            background: rgba(0, 20, 0, 0.8);
+            border: 1px solid var(--primary);
+            padding: 40px; border-radius: 5px;
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 5px; }
+
+        .input-group { margin-bottom: 20px; position: relative; }
+        input {
+            background: transparent; border: 1px solid var(--primary);
+            color: var(--primary); padding: 10px; width: 250px;
+            outline: none; text-align: center;
+        }
+
+        button {
+            background: var(--primary); color: #000; border: none;
+            padding: 10px 30px; font-weight: bold; cursor: pointer;
+            transition: 0.3s; width: 100%;
+        }
+        button:hover { background: #fff; box-shadow: 0 0 20px #fff; }
+
+        /* تذييل الصفحة */
+        .footer { position: absolute; bottom: 20px; font-size: 0.8rem; opacity: 0.6; }
+
+        /* أنيميشن التحميل */
+        #loader { display: none; margin-top: 20px; }
+        .dots { display: inline-block; width: 10px; height: 10px; background: var(--primary); border-radius: 50%; margin: 0 5px; animation: bounce 0.6s infinite alternate; }
+        @keyframes bounce { to { transform: translateY(-10px); opacity: 0.3; } }
+    </style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<div class="container">
+    <div class="login-box">
+        <h1>الدخول للنظام</h1>
+        <div class="input-group">
+            <input type="text" placeholder="اسم المستخدم" id="user">
+        </div>
+        <div class="input-group">
+            <input type="password" placeholder="كلمة المرور" id="pass">
+        </div>
+        <button onclick="login()">تأكيد الهوية</button>
+
+        <div id="loader">
+            <div class="dots"></div><div class="dots"></div><div class="dots"></div>
+            <p>جاري كسر التشفير...</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        IP_TRACKER: <span id="user-ip">192.168.1.1</span> | STATUS: ENCRYPTED
+    </div>
+</div>
+
+<script>
+    // رسم خلفية الماتريكس
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    const chars = "0101010101ABCDEFHIJKLMNOPQRSTUVWXYZ";
+    const fontSize = 16;
+    const columns = canvas.width / fontSize;
+    const drops = Array(Math.floor(columns)).fill(1);
+
+    function draw() {
+        ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#0F0";
+        ctx.font = fontSize + "px monospace";
+
+        for (let i = 0; i < drops.length; i++) {
+            const text = chars.charAt(Math.floor(Math.random() * chars.length));
+            ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+            if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+            drops[i]++;
+        }
+    }
+    setInterval(draw, 33);
+
+    // وظيفة تسجيل الدخول الوهمي
+    function login() {
+        const loader = document.getElementById('loader');
+        loader.style.display = 'block';
+        
+        setTimeout(() => {
+            alert("تم اختراق الحماية بنجاح! مرحباً بك في النظام السري.");
+            // هنا يمكنك توجيه المستخدم لصفحة أخرى
+            // window.location.href = "game.html"; 
+        }, 3000);
+    }
+
+    // توليد IP وهمي
+    document.getElementById('user-ip').innerText = 
+        Math.floor(Math.random() * 255) + "." + Math.floor(Math.random() * 255) + ".1.104";
+</script>
+
+</body>
+</html>
